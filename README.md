@@ -1,1 +1,105 @@
 # universal-coding-rules-skills
+
+**Write your AI coding guardrails once. Sync them across every agentic IDE with zero dependencies.**  
+Enforce evidence-before-completion, minimal diffs, code reusability, responsive/themed UI standards, and architecture alignment across Cursor, Claude Code, Codex (`AGENTS.md`), GitHub Copilot, Windsurf, and Gemini CLI.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](./package.json)
+[![Multi-IDE](https://img.shields.io/badge/IDEs-Cursor%20%7C%20Claude%20%7C%20Copilot%20%7C%20Windsurf%20%7C%20Codex%20%7C%20Gemini-purple.svg)](#compatibility-matrix)
+
+---
+
+## 10-Second Quick Start
+
+```bash
+# Preview what will be generated for all IDEs (TypeScript + Python + UI rules)
+node scripts/sync.mjs --ide all --lang typescript,python --dry-run
+
+# Sync Cursor + Claude Code rules and skills into your project
+node scripts/sync.mjs --ide cursor,claude --lang typescript --out ../my-project
+
+# Backend-only repo (skip UI rules) with Go + AGENTS.md
+node scripts/sync.mjs --ide agents-md --lang go --no-ui --out ../my-service
+```
+
+Or via `npm` scripts inside this repo:
+
+```bash
+npm run test:dry-run
+npm run sync:all
+```
+
+---
+
+## Compatibility Matrix
+
+| IDE / Agent | Generated Rules | Generated Skills |
+| --- | --- | --- |
+| **Cursor** (`cursor`) | `.cursor/rules/<rule-id>.mdc` | `.cursor/skills/<skill>/SKILL.md` |
+| **Claude Code** (`claude`) | `./CLAUDE.md` | `.claude/skills/<skill>/SKILL.md` |
+| **Codex / AGENTS.md** (`agents-md`) | `./AGENTS.md` | Indexed in `./AGENTS.md` |
+| **GitHub Copilot** (`copilot`) | `.github/copilot-instructions.md` + `.github/instructions/<name>.instructions.md` | Indexed in `copilot-instructions.md` |
+| **Windsurf** (`windsurf`) | `.windsurf/rules/<rule-id>.md` | `.windsurf/skills/<skill>/SKILL.md` |
+| **Gemini CLI** (`gemini`) | `./GEMINI.md` | `.gemini/skills/<skill>/SKILL.md` |
+
+- **Language Packs:** `typescript` · `python` · `go` · `rust` · `java`
+- **UI Packs (`--ui` / `--no-ui`):** `responsive-multi-screen` · `theme-and-typography`
+
+---
+
+## What's Inside
+
+### 1. Core Rules (`src/rules/core/`) — Always-On Guardrails
+- **`minimal-diffs`**: Strictly scope edits to the task; forbid drive-by formatting and unrelated refactors.
+- **`verification-before-completion`**: Iron-law evidence gate + Anti-Rationalization table blocking agents from claiming "fixed" without running checks.
+- **`security-hygiene`**: Zero hardcoded secrets, parameterized queries, boundary validation, and safe dependency hygiene.
+- **`error-handling`**: Explicit error propagation with context; no empty `catch` blocks or swallowed failures.
+- **`code-quality-reusability`**: Clean modularity, small focused functions, DRY discipline, and shared utility extraction.
+- **`architecture-alignment`**: Inspect existing structure first; confirm and document architecture with the user before scaffolding features.
+
+### 2. UI & Adaptive Design Rules (`src/rules/ui/`)
+- **`responsive-multi-screen`**: Mobile, tablet, and desktop responsive layouts, overflow protection, and accessible touch/pointer targets.
+- **`theme-and-typography`**: Semantic tokens supporting **light**, **dark**, and **system** (`prefers-color-scheme`) modes with WCAG AA contrast and adaptive `rem`/`clamp()` typography.
+
+### 3. Language Packs (`src/rules/languages/`)
+Concise, high-signal, idiomatic guardrails (<80 lines each) for **TypeScript**, **Python**, **Go**, **Rust**, and **Java**.
+
+### 4. Agent Skills (`src/skills/`) — Repeatable Multi-Step Playbooks
+- **`systematic-debugging`**: 4-phase root-cause workflow (*Reproduce → Isolate/Trace → Minimal Fix → Regression Test*).
+- **`test-driven-development`**: Strict *RED → GREEN → REFACTOR* loop with verification gates between every phase.
+- **`spec-and-plan`**: Clarify ambiguities and produce a concise technical spec + atomic task list before coding.
+- **`architecture-setup`**: Guide selecting, confirming, and documenting directory layout, layer boundaries, shared utilities, and UI tokens.
+- **`pre-pr-review`**: 7-axis pre-merge audit covering correctness, edge cases, reusability, UI responsiveness/theme tokens, security, tests, and diff scope.
+
+See [`examples/before-after-demo.md`](./examples/before-after-demo.md) for concrete side-by-side comparisons.
+
+---
+
+## CLI Reference
+
+```text
+--ide <cursor|claude|copilot|windsurf|agents-md|gemini|all>   Target IDE(s) (default: all)
+--lang <comma-separated|all|none>                             Language packs (default: all)
+--ui / --no-ui                                                Include or skip UI rules (default: --ui)
+--skills <comma-separated|all|none>                           Agent skills (default: all)
+--out <directory>                                             Output directory (default: ./)
+--dry-run                                                     Preview outputs without writing
+--help                                                        Show usage
+```
+
+---
+
+## Inspiration & Credits
+
+This repository synthesizes architectural patterns from leading open-source agentic engineering projects:
+- [`obra/superpowers`](https://github.com/obra/superpowers) — Anti-rationalization discipline, verification gates, and RED-GREEN-REFACTOR workflows.
+- [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) — Structured engineering playbooks and evidence-driven agent habits.
+- [`mattpocock/skills`](https://github.com/mattpocock/skills) — Focused, composable skill authoring.
+- [`affaan-m/everything-claude-code`](https://github.com/affaan-m/everything-claude-code) — Clean separation of always-on rules vs. multi-step skills and multi-tool ergonomics.
+
+---
+
+## Contributing & License
+
+Contributions for new core rules, UI packs, languages, skills, and IDE adapters are welcome—see [`CONTRIBUTING.md`](./CONTRIBUTING.md).  
+Licensed under the [MIT License](./LICENSE).

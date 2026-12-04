@@ -1,0 +1,27 @@
+{
+  "name": "universal-coding-rules-skills",
+  "version": "0.1.0",
+  "description": "Zero-dependency, multi-IDE coding rules and agent skills for Cursor, Claude Code, Codex/AGENTS.md, GitHub Copilot, Windsurf, and Gemini CLI.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "ucrs": "./scripts/sync.mjs"
+  },
+  "scripts": {
+    "sync:all": "node scripts/sync.mjs --ide all --lang all --skills all",
+    "test:dry-run": "node scripts/sync.mjs --ide all --lang typescript,python --dry-run"
+  },
+  "keywords": [
+    "ai-coding",
+    "cursor-rules",
+    "claude-code",
+    "agents-md",
+    "copilot-instructions",
+    "windsurf",
+    "gemini-cli",
+    "agent-skills"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
