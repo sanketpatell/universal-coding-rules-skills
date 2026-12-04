@@ -22,7 +22,6 @@ function printHelp() {
 
 Usage:
   node scripts/sync.mjs [options]
-  npx ucrs [options]
 
 Options:
   --ide <list|all>         Target IDE(s): cursor, claude, copilot, windsurf, agents-md, gemini, all
