@@ -125,7 +125,7 @@ node ~/tools/ucrs/scripts/sync.mjs \
 - **`web-and-dashboard-ux`**: All 4 async states (loading skeleton, empty, error+retry, populated), URL-synced filters/pagination, accessible dialogs/forms, and Core Web Vitals/SEO hygiene.
 
 ### 3. Language & Stack Packs (`src/rules/languages/`)
-Concise, high-signal, idiomatic guardrails (<80 lines each) across **Frontend** (`typescript`, `javascript`, `react`, `html-css`), **Backend** (`python`, `go`, `rust`, `java`, `csharp`, `kotlin`, `php`), **Web Services & Data** (`api-design`, `sql`), and **Mobile** (`swift`, `dart-flutter`, `react-native`, `android-compose`, `mobile-app-hygiene`).
+Concise, high-signal, idiomatic guardrails (<80 lines each) across **Frontend** (`typescript`, `javascript`, `react`, `vue`, `angular`, `html-css`), **Backend** (`python`, `go`, `rust`, `java`, `csharp`, `kotlin`, `php`, `ruby-rails`), **Web Services & Data** (`api-design`, `sql`), and **Mobile** (`swift`, `dart-flutter`, `react-native`, `android-compose`, `mobile-app-hygiene`).
 
 ### 4. Agent Skills (`src/skills/`) — Repeatable Multi-Step Playbooks
 - **`systematic-debugging`**: 4-phase root-cause workflow (*Reproduce → Isolate/Trace → Minimal Fix → Regression Test*).
@@ -134,6 +134,7 @@ Concise, high-signal, idiomatic guardrails (<80 lines each) across **Frontend** 
 - **`architecture-setup`**: Guide selecting, confirming, and documenting directory layout, layer boundaries, shared utilities, and UI tokens.
 - **`responsive-ui-build`**: End-to-end responsive website & dashboard workflow with multi-viewport (`375px`/`768px`/`1280px`), light/dark/system theme, and keyboard accessibility verification gates.
 - **`pre-pr-review`**: 7-axis pre-merge audit covering correctness, edge cases, reusability, UI responsiveness/theme tokens, security, tests, and diff scope.
+- **`code-review-response`**: 4-phase workflow for PR review comments (*Triage → Verify → Fix → Re-verify*) that stops agents from agreeing with every comment without checking it.
 
 See [`examples/before-after-demo.md`](./examples/before-after-demo.md) for concrete side-by-side comparisons.
 
