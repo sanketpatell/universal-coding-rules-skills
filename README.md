@@ -46,7 +46,7 @@ npm run sync:all
 - **Backend Packs:** `python` · `go` · `rust` · `java` · `csharp` · `kotlin` · `php`
 - **Web Services & Data:** `api-design` · `sql`
 - **Mobile Packs:** `swift` · `dart-flutter` · `react-native` · `android-compose` · `mobile-app-hygiene`
-- **UI Packs (`--ui` / `--no-ui`):** `responsive-multi-screen` · `theme-and-typography`
+- **UI Packs (`--ui` / `--no-ui`):** `responsive-multi-screen` · `theme-and-typography` · `web-and-dashboard-ux`
 
 ---
 
@@ -61,8 +61,9 @@ npm run sync:all
 - **`architecture-alignment`**: Inspect existing structure first; confirm and document architecture with the user before scaffolding features.
 
 ### 2. UI & Adaptive Design Rules (`src/rules/ui/`)
-- **`responsive-multi-screen`**: Mobile, tablet, and desktop responsive layouts, overflow protection, and accessible touch/pointer targets.
+- **`responsive-multi-screen`**: Mobile, tablet, desktop, and ultrawide layouts, `@container` queries, adaptive sidebars/drawers, responsive tables/charts (`tabular-nums`), and accessible touch targets.
 - **`theme-and-typography`**: Semantic tokens supporting **light**, **dark**, and **system** (`prefers-color-scheme`) modes with WCAG AA contrast and adaptive `rem`/`clamp()` typography.
+- **`web-and-dashboard-ux`**: All 4 async states (loading skeleton, empty, error+retry, populated), URL-synced filters/pagination, accessible dialogs/forms, and Core Web Vitals/SEO hygiene.
 
 ### 3. Language & Stack Packs (`src/rules/languages/`)
 Concise, high-signal, idiomatic guardrails (<80 lines each) across **Frontend** (`typescript`, `javascript`, `react`, `html-css`), **Backend** (`python`, `go`, `rust`, `java`, `csharp`, `kotlin`, `php`), **Web Services & Data** (`api-design`, `sql`), and **Mobile** (`swift`, `dart-flutter`, `react-native`, `android-compose`, `mobile-app-hygiene`).
@@ -72,6 +73,7 @@ Concise, high-signal, idiomatic guardrails (<80 lines each) across **Frontend** 
 - **`test-driven-development`**: Strict *RED → GREEN → REFACTOR* loop with verification gates between every phase.
 - **`spec-and-plan`**: Clarify ambiguities and produce a concise technical spec + atomic task list before coding.
 - **`architecture-setup`**: Guide selecting, confirming, and documenting directory layout, layer boundaries, shared utilities, and UI tokens.
+- **`responsive-ui-build`**: End-to-end responsive website & dashboard workflow with multi-viewport (`375px`/`768px`/`1280px`), light/dark/system theme, and keyboard accessibility verification gates.
 - **`pre-pr-review`**: 7-axis pre-merge audit covering correctness, edge cases, reusability, UI responsiveness/theme tokens, security, tests, and diff scope.
 
 See [`examples/before-after-demo.md`](./examples/before-after-demo.md) for concrete side-by-side comparisons.
