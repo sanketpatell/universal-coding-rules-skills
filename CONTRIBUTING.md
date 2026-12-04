@@ -6,7 +6,7 @@ Contributions are welcome! Whether you are adding a core rule, a UI/adaptive des
 
 - **High signal over length:** Language and UI rules should stay under **80 lines**. Every bullet should prevent a real bug or bad habit.
 - **Zero dependencies:** `scripts/sync.mjs` must use only Node.js built-ins (`node:fs`, `node:path`, `node:process`).
-- **Verify before opening a PR:** Run `npm run test:dry-run` and confirm zero errors.
+- **Verify before opening a PR:** Run `npm test` (validates frontmatter, scopes, IDs, and line limits, then dry-runs the sync CLI). CI runs the same checks on every pull request.
 
 ---
 
@@ -107,4 +107,4 @@ tools_required:
 1. Add the IDE slug to `VALID_IDES` in `scripts/sync.mjs`.
 2. Add its output mapping inside `planFiles()` in `scripts/sync.mjs`.
 3. Update the compatibility matrix in `README.md`.
-4. Run `npm run test:dry-run` to verify the generated file paths.
+4. Run `npm test` to verify the generated file paths.

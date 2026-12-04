@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate rules, skills, and sync CLI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate frontmatter and line limits
+        run: npm run validate
+
+      - name: Dry-run sync with a subset of packs
+        run: npm run test:dry-run
+
+      - name: Dry-run sync with every pack and IDE
+        run: node scripts/sync.mjs --ide all --lang all --dry-run
+
+      - name: Confirm CLI help works
+        run: node scripts/sync.mjs --help

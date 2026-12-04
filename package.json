@@ -9,7 +9,9 @@
   },
   "scripts": {
     "sync:all": "node scripts/sync.mjs --ide all --lang all --skills all",
-    "test:dry-run": "node scripts/sync.mjs --ide all --lang typescript,python --dry-run"
+    "validate": "node scripts/validate.mjs",
+    "test:dry-run": "node scripts/sync.mjs --ide all --lang typescript,python --dry-run",
+    "test": "npm run validate && npm run test:dry-run"
   },
   "keywords": [
     "ai-coding",
