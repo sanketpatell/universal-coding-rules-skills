@@ -59,6 +59,7 @@ npm run sync:all
 - **`error-handling`**: Explicit error propagation with context; no empty `catch` blocks or swallowed failures.
 - **`code-quality-reusability`**: Clean modularity, small focused functions, DRY discipline, and shared utility extraction.
 - **`architecture-alignment`**: Inspect existing structure first; confirm and document architecture with the user before scaffolding features.
+- **`logging-and-audit`**: Shared toggleable logger utility (`LOG_ENABLED` / `LOG_LEVEL`), structured backend log files with rotation, clean web/mobile release builds, and always-on audit trails.
 
 ### 2. UI & Adaptive Design Rules (`src/rules/ui/`)
 - **`responsive-multi-screen`**: Mobile, tablet, desktop, and ultrawide layouts, `@container` queries, adaptive sidebars/drawers, responsive tables/charts (`tabular-nums`), and accessible touch targets.

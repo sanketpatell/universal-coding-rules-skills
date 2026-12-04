@@ -30,6 +30,7 @@ Run `git status` and `git diff` (or `git diff main...HEAD`) to review every chan
 3. **Code Quality, Reusability & Architecture**
    - Are functions small and focused? Is duplicated logic extracted into shared utilities?
    - Do new files and imports respect the project's established architecture and layer boundaries?
+   - Does logging use the shared toggleable logger utility (zero raw `console.log`/`print`/`Log.d`), and do sensitive mutations emit structured audit logs?
 4. **UI Responsiveness & Theme Tokens (when UI files changed)**
    - Does the layout work cleanly across mobile, tablet, and desktop without horizontal overflow?
    - Are semantic tokens used for **light**, **dark**, and **system** themes with accessible contrast and fluid/relative typography (no hardcoded raw color hexes or rigid fixed-pixel text)?

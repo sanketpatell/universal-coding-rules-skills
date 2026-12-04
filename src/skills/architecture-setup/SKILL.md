@@ -31,7 +31,7 @@ If architecture is undefined or being redesigned, present 2–3 concise options 
 ## Phase 3: Define Boundaries & Shared Primitives
 Establish and document:
 1. **Directory layout & import rules** (what can import what).
-2. **Shared utilities location** (`src/shared/` or `src/lib/`) for reusable helpers, validation, and error types.
+2. **Shared utilities location** (`src/shared/` or `src/lib/`) for reusable helpers, validation, error types, and a centralized toggleable logger (`LOG_ENABLED` / `LOG_LEVEL`) + audit logger.
 3. **UI foundation (if applicable):** Responsive breakpoint scale and semantic theme tokens supporting **light**, **dark**, and **system** modes plus fluid typography.
 
 ## Phase 4: Document & Verify
