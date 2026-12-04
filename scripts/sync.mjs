@@ -30,6 +30,7 @@ Options:
   --ui / --no-ui           Include or skip UI & adaptive design rules (default: --ui)
   --skills <list|all|none> Skills to include (e.g., systematic-debugging,pre-pr-review; default: all)
   --out <dir>              Target output directory (default: current working directory)
+  --force                  Overwrite existing files (by default, existing files are skipped)
   --dry-run                Print files that would be generated without writing to disk
   --help, -h               Show this help message
 
@@ -47,6 +48,7 @@ function parseArgs(argv) {
     ui: true,
     skills: "all",
     out: process.cwd(),
+    force: false,
     dryRun: false,
     help: false,
   };
@@ -57,6 +59,8 @@ function parseArgs(argv) {
       opts.help = true;
     } else if (arg === "--dry-run") {
       opts.dryRun = true;
+    } else if (arg === "--force") {
+      opts.force = true;
     } else if (arg === "--ui") {
       opts.ui = true;
     } else if (arg === "--no-ui") {
@@ -443,19 +447,33 @@ function main() {
     );
     console.log(`${modeLabel} Output directory: ${opts.out}\n`);
 
+    let writtenCount = 0;
+    let skippedCount = 0;
+
     for (const file of planned) {
+      const exists = fs.existsSync(file.absPath);
+      if (exists && !opts.force) {
+        skippedCount += 1;
+        const label = opts.dryRun ? "would skip  " : "skipped     ";
+        console.log(`  ${label} [${file.ide}]  ${file.relPath} (exists; use --force to overwrite)`);
+        continue;
+      }
+
+      writtenCount += 1;
       if (opts.dryRun) {
-        console.log(`  would write  [${file.ide}]  ${file.relPath}`);
+        const label = exists ? "would update" : "would write ";
+        console.log(`  ${label} [${file.ide}]  ${file.relPath}`);
       } else {
         fs.mkdirSync(path.dirname(file.absPath), { recursive: true });
         fs.writeFileSync(file.absPath, file.content, "utf8");
-        console.log(`  wrote        [${file.ide}]  ${file.relPath}`);
+        const label = exists ? "overwrote   " : "wrote       ";
+        console.log(`  ${label} [${file.ide}]  ${file.relPath}`);
       }
     }
 
-    console.log(
-      `\n${modeLabel} ${planned.length} file(s) ${opts.dryRun ? "planned" : "generated"}.`
-    );
+    const actionWord = opts.dryRun ? "planned" : "generated";
+    const skipNote = skippedCount > 0 ? `, ${skippedCount} skipped (already exist)` : "";
+    console.log(`\n${modeLabel} ${writtenCount} file(s) ${actionWord}${skipNote}.`);
   } catch (err) {
     console.error(`Error: ${err.message}`);
     process.exit(1);

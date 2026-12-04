@@ -33,6 +33,62 @@ npm run sync:all
 
 ---
 
+## Add to an Existing Live Project
+
+By default, `sync.mjs` **skips existing files** so it never overwrites your team's existing `CLAUDE.md`, `AGENTS.md`, or custom rules. Pass `--force` when you want to overwrite/re-align generated files.
+
+### 1. Create a safe branch in your live project
+```bash
+cd /path/to/your-live-project
+git checkout -b add-ucrs-guardrails
+```
+
+### 2. Clone this repo (or connect a remote to stay updated)
+```bash
+# Option A: Clone once into a shared tools folder
+git clone https://github.com/sanketpatell/universal-coding-rules-skills.git ~/tools/ucrs
+
+# Option B: If you already have a local copy, add the remote and pull latest
+cd ~/tools/ucrs
+git remote add origin https://github.com/sanketpatell/universal-coding-rules-skills.git
+git pull origin main
+```
+
+### 3. Preview, then sync into your project
+```bash
+# Dry-run first to inspect what will be written or skipped
+node ~/tools/ucrs/scripts/sync.mjs \
+  --ide cursor,claude \
+  --lang typescript,react \
+  --out /path/to/your-live-project \
+  --dry-run
+
+# Run for real (skips any files that already exist)
+node ~/tools/ucrs/scripts/sync.mjs \
+  --ide cursor,claude \
+  --lang typescript,react \
+  --out /path/to/your-live-project
+```
+
+### 4. Review, commit, and open a PR
+```bash
+cd /path/to/your-live-project
+git status && git diff
+git add -A && git commit -m "chore: add universal coding rules and skills"
+```
+
+### 5. Pull updates & re-align later
+```bash
+cd ~/tools/ucrs && git pull origin main
+node ~/tools/ucrs/scripts/sync.mjs \
+  --ide cursor,claude \
+  --lang typescript,react \
+  --out /path/to/your-live-project \
+  --force
+```
+
+---
+
 ## Compatibility Matrix
 
 | IDE / Agent | Generated Rules | Generated Skills |
@@ -91,6 +147,7 @@ See [`examples/before-after-demo.md`](./examples/before-after-demo.md) for concr
 --ui / --no-ui                                                Include or skip UI rules (default: --ui)
 --skills <comma-separated|all|none>                           Agent skills (default: all)
 --out <directory>                                             Output directory (default: ./)
+--force                                                       Overwrite existing files (default: skip existing)
 --dry-run                                                     Preview outputs without writing
 --help                                                        Show usage
 ```
