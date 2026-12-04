@@ -42,7 +42,10 @@ npm run sync:all
 | **Windsurf** (`windsurf`) | `.windsurf/rules/<rule-id>.md` | `.windsurf/skills/<skill>/SKILL.md` |
 | **Gemini CLI** (`gemini`) | `./GEMINI.md` | `.gemini/skills/<skill>/SKILL.md` |
 
-- **Language Packs:** `typescript` · `python` · `go` · `rust` · `java`
+- **Frontend Packs:** `typescript` · `javascript` · `react` · `html-css`
+- **Backend Packs:** `python` · `go` · `rust` · `java` · `csharp` · `kotlin` · `php`
+- **Web Services & Data:** `api-design` · `sql`
+- **Mobile Packs:** `swift` · `dart-flutter`
 - **UI Packs (`--ui` / `--no-ui`):** `responsive-multi-screen` · `theme-and-typography`
 
 ---
@@ -61,8 +64,8 @@ npm run sync:all
 - **`responsive-multi-screen`**: Mobile, tablet, and desktop responsive layouts, overflow protection, and accessible touch/pointer targets.
 - **`theme-and-typography`**: Semantic tokens supporting **light**, **dark**, and **system** (`prefers-color-scheme`) modes with WCAG AA contrast and adaptive `rem`/`clamp()` typography.
 
-### 3. Language Packs (`src/rules/languages/`)
-Concise, high-signal, idiomatic guardrails (<80 lines each) for **TypeScript**, **Python**, **Go**, **Rust**, and **Java**.
+### 3. Language & Stack Packs (`src/rules/languages/`)
+Concise, high-signal, idiomatic guardrails (<80 lines each) across **Frontend** (`typescript`, `javascript`, `react`, `html-css`), **Backend** (`python`, `go`, `rust`, `java`, `csharp`, `kotlin`, `php`), **Web Services & Data** (`api-design`, `sql`), and **Mobile** (`swift`, `dart-flutter`).
 
 ### 4. Agent Skills (`src/skills/`) — Repeatable Multi-Step Playbooks
 - **`systematic-debugging`**: 4-phase root-cause workflow (*Reproduce → Isolate/Trace → Minimal Fix → Regression Test*).
