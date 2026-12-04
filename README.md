@@ -7,6 +7,8 @@ Enforce evidence-before-completion, minimal diffs, code reusability, responsive/
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](./package.json)
 [![Multi-IDE](https://img.shields.io/badge/IDEs-Cursor%20%7C%20Claude%20%7C%20Copilot%20%7C%20Windsurf%20%7C%20Codex%20%7C%20Gemini-purple.svg)](#compatibility-matrix)
 
+![One command syncs rules and skills to every IDE](assets/demo.gif)
+
 ---
 
 ## 10-Second Quick Start
