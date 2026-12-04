@@ -13,6 +13,8 @@ Enforce evidence-before-completion, minimal diffs, code reusability, responsive/
 
 ## 10-Second Quick Start
 
+Requires Node.js 18+ (see [Prerequisites](#0-prerequisites-one-time-setup)). No `npm install` is needed.
+
 ```bash
 # Preview what will be generated for all IDEs (TypeScript + Python + UI rules)
 node scripts/sync.mjs --ide all --lang typescript,python --dry-run
@@ -36,6 +38,28 @@ npm run sync:all
 ## Add to an Existing Live Project
 
 By default, `sync.mjs` **skips existing files** so it never overwrites your team's existing `CLAUDE.md`, `AGENTS.md`, or custom rules. Pass `--force` when you want to overwrite/re-align generated files.
+
+### 0. Prerequisites (one-time setup)
+
+You need **Git** and **Node.js 18 or newer** (Node 20 LTS recommended). There are **no npm packages to install**, so you don't run `npm install`.
+
+**Check what you already have:**
+```bash
+git --version
+node --version   # should print v18.x or higher
+```
+
+**If Node.js is missing, install it:**
+
+| OS | Command |
+| --- | --- |
+| macOS (Homebrew) | `brew install node` |
+| Windows (winget) | `winget install OpenJS.NodeJS.LTS` |
+| Ubuntu / Debian | `sudo apt update && sudo apt install -y nodejs git` (or use nvm below for a newer version) |
+| Any OS (recommended) | Install [nvm](https://github.com/nvm-sh/nvm), then `nvm install --lts && nvm use --lts` |
+| Any OS (manual) | Download the LTS installer from [nodejs.org](https://nodejs.org) |
+
+After installing, open a new terminal and run `node --version` again to confirm.
 
 ### 1. Create a safe branch in your live project
 ```bash
