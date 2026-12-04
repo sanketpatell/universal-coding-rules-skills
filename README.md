@@ -45,7 +45,7 @@ npm run sync:all
 - **Frontend Packs:** `typescript` · `javascript` · `react` · `html-css`
 - **Backend Packs:** `python` · `go` · `rust` · `java` · `csharp` · `kotlin` · `php`
 - **Web Services & Data:** `api-design` · `sql`
-- **Mobile Packs:** `swift` · `dart-flutter`
+- **Mobile Packs:** `swift` · `dart-flutter` · `react-native` · `android-compose` · `mobile-app-hygiene`
 - **UI Packs (`--ui` / `--no-ui`):** `responsive-multi-screen` · `theme-and-typography`
 
 ---
@@ -65,7 +65,7 @@ npm run sync:all
 - **`theme-and-typography`**: Semantic tokens supporting **light**, **dark**, and **system** (`prefers-color-scheme`) modes with WCAG AA contrast and adaptive `rem`/`clamp()` typography.
 
 ### 3. Language & Stack Packs (`src/rules/languages/`)
-Concise, high-signal, idiomatic guardrails (<80 lines each) across **Frontend** (`typescript`, `javascript`, `react`, `html-css`), **Backend** (`python`, `go`, `rust`, `java`, `csharp`, `kotlin`, `php`), **Web Services & Data** (`api-design`, `sql`), and **Mobile** (`swift`, `dart-flutter`).
+Concise, high-signal, idiomatic guardrails (<80 lines each) across **Frontend** (`typescript`, `javascript`, `react`, `html-css`), **Backend** (`python`, `go`, `rust`, `java`, `csharp`, `kotlin`, `php`), **Web Services & Data** (`api-design`, `sql`), and **Mobile** (`swift`, `dart-flutter`, `react-native`, `android-compose`, `mobile-app-hygiene`).
 
 ### 4. Agent Skills (`src/skills/`) — Repeatable Multi-Step Playbooks
 - **`systematic-debugging`**: 4-phase root-cause workflow (*Reproduce → Isolate/Trace → Minimal Fix → Regression Test*).
